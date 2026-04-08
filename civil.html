@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مديرية الشؤون المدنية - البطاقة الرقمية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #c5a059;
+            --bg: #070e0d;
+            --glass: rgba(255, 255, 255, 0.05);
+            --danger: #ff4b4b;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg);
+            color: #fff;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        /* رأس الصفحة */
+        .header-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header-section img {
+            height: 90px;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 15px var(--gold));
+        }
+
+        .back-btn {
+            display: inline-block;
+            color: var(--gold);
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover { transform: translateX(10px); color: #fff; }
+
+        /* حالة التحقق */
+        #loginWarning {
+            background: rgba(255, 75, 75, 0.1);
+            border: 1px solid var(--danger);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        /* تصميم البطاقة الذكية */
+        .civil-card {
+            background: linear-gradient(135deg, rgba(20, 40, 38, 0.8) 0%, rgba(7, 14, 13, 0.9) 100%);
+            border: 1px solid var(--gold);
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 35px;
+            backdrop-filter: blur(15px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* الشعار المائي خلف البيانات */
+        .civil-card::after {
+            content: '';
+            position: absolute;
+            left: -30px;
+            bottom: -30px;
+            width: 250px;
+            height: 250px;
+            background: url('logo.png') no-repeat center;
+            background-size: contain;
+            opacity: 0.05;
+            z-index: 0;
+        }
+
+        /* منطقة الصورة */
+        .user-photo {
+            width: 100%;
+            height: 280px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            color: rgba(197, 160, 89, 0.1);
+            z-index: 1;
+            transition: 0.5s;
+        }
+
+        /* شبكة المعلومات */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            z-index: 1;
+        }
+
+        .info-item {
+            background: rgba(255,255,255,0.02);
+            padding: 15px;
+            border-radius: 12px;
+            border-right: 3px solid var(--gold);
+        }
+
+        .info-item label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+
+        .info-item span {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #888; /* اللون الافتراضي قبل التحقق */
+        }
+
+        /* أزرار الإجراءات */
+        .actions {
+            margin-top: 40px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-family: 'Cairo';
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .action-btn:hover {
+            background: var(--gold);
+            color: #000;
+            box-shadow: 0 0 25px rgba(197, 160, 89, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .civil-card { grid-template-columns: 1fr; }
+            .info-grid { grid-template-columns: 1fr; }
+            .user-photo { height: 220px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="index.html" class="back-btn"><i class="fas fa-chevron-right"></i> العودة للبوابة الموحدة</a>
+
+        <div class="header-section">
+            <img src="logo.png" alt="وزارة الداخلية">
+            <h1>بيانات البطاقة الشخصية الرقمية</h1>
+            <p>الجمهورية العربية السورية - أمانة السجل المدني</p>
+        </div>
+
+        <div id="loginWarning">
+            <i class="fas fa-exclamation-circle"></i> يرجى تسجيل الدخول أو إنشاء حساب لعرض بيانات قيدك المدني.
+        </div>
+
+        <div class="civil-card">
+            <div class="user-photo" id="userIcon">
+                <i class="fas fa-user-shield"></i>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>الاسم الكامل</label>
+                    <span id="nameDisplay">غير متوفر</span>
+                </div>
+                <div class="info-item">
+                    <label>الرقم الوطني</label>
+                    <span id="idDisplay">----------</span>
+                </div>
+                <div class="info-item">
+                    <label>تاريخ الولادة</label>
+                    <span id="birthDisplay">-- / -- / ----</span>
+                </div>
+                <div class="info-item">
+                    <label>مكان القيد</label>
+                    <span id="locationDisplay">بانتظار التحقق...</span>
+                </div>
+                <div class="info-item">
+                    <label>صلاحية الهوية</label>
+                    <span id="expiryDisplay">قيد المراجعة</span>
+                </div>
+                <div class="info-item">
+                    <label>الحالة المدنية</label>
+                    <span id="statusDisplay">مجهول</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="action-btn"><i class="fas fa-print"></i> تحميل بيان قيد</button>
+            <button class="action-btn"><i class="fas fa-users"></i> طلب بيان عائلي</button>
+            <button class="action-btn" style="border-color: #555; color: #555;"><i class="fas fa-sync"></i> تحديث البيانات</button>
+        </div>
+    </div>
+
+    <script>
+        // دالة لجلب البيانات من ذاكرة المتصفح (التي تم تخزينها عند إنشاء الحساب)
+        window.onload = function() {
+            const isLoggedIn = localStorage.getItem("isLoggedIn");
+            const storedName = localStorage.getItem("user_name");
+            const storedID = localStorage.getItem("user_id");
+
+            if (isLoggedIn === "true") {
+                // 1. تحديث رسالة التنبيه
+                const warning = document.getElementById("loginWarning");
+                warning.style.background = "rgba(0, 255, 100, 0.1)";
+                warning.style.borderColor = "#0f0";
+                warning.style.color = "#0f0";
+                warning.innerHTML = "<i class='fas fa-check-circle'></i> تم التحقق من الهوية الرقمية بنجاح.";
+
+                // 2. تعبئة البيانات المسجلة
+                document.getElementById("nameDisplay").innerText = storedName;
+                document.getElementById("idDisplay").innerText = storedID;
+                
+                // تغيير الألوان إلى الأبيض (نشط)
+                document.querySelectorAll('.info-item span').forEach(el => el.style.color = "#fff");
+
+                // 3. تحديث البيانات الافتراضية التكميلية
+                document.getElementById("birthDisplay").innerText = "01 / 01 / 1990";
+                document.getElementById("locationDisplay").innerText = "دمشق - الميدان";
+                document.getElementById("expiryDisplay").innerText = "نشط - 2030";
+                document.getElementById("statusDisplay").innerText = "مسجل قانونياً";
+
+                // 4. تغيير أيقونة المستخدم
+                const icon = document.getElementById("userIcon");
+                icon.style.color = "var(--gold)";
+                icon.innerHTML = "<i class='fas fa-user-check'></i>";
+                icon.style.background = "rgba(197, 160, 89, 0.05)";
+            }
+        };
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1280">
+    <title>خدمات المرور - وزارة الداخلية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --dark-green: #0a1a1a; --gold: #c5a059; }
+        body { font-family: 'Cairo', sans-serif; background-color: var(--dark-green); color: #fff; min-width: 1200px; margin: 0; }
+        .page-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background: linear-gradient(to left, rgba(10, 26, 26, 0.8), rgba(10, 26, 26, 1)), url('background.PNG');
+            background-size: cover; background-position: right center; }
+        header { padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(197, 160, 89, 0.2); }
+        .content { padding: 50px 10%; text-align: center; }
+        .info-card { background: rgba(255,255,255,0.05); padding: 40px; border-radius: 10px; border: 1px solid var(--gold); max-width: 800px; margin: 0 auto; }
+        input { width: 80%; padding: 15px; margin: 20px 0; background: #000; border: 1px solid #333; color: #fff; border-radius: 5px; text-align: center; font-size: 1.1rem; }
+        .btn { background: var(--gold); color: #000; padding: 15px 50px; border: none; font-weight: 900; cursor: pointer; border-radius: 5px; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="page-bg"></div>
+    <header>
+        <div style="display:flex; align-items:center; gap:15px;">
+            <img src="logo.png" height="60">
+            <h2>خدمات المرور</h2>
+        </div>
+        <a href="index.html" class="btn" style="padding:10px 20px;">العودة للرئيسية</a>
+    </header>
+    <div class="content">
+        <div class="info-card">
+            <i class="fas fa-car-side fa-4x" style="color:var(--gold); margin-bottom:20px;"></i>
+            <h3>الاستعلام عن مخالفات السير</h3>
+            <p>يرجى إدخال رقم اللوحة واختيار المحافظة للاستعلام عن المخالفات المسجلة.</p>
+            <input type="text" placeholder="رقم اللوحة (مثال: 123456)">
+            <br>
+            <button class="btn">بحث عن المخالفات</button>
+        </div>
+    </div>
+</body>
+</html>

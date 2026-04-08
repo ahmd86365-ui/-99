@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1280"> 
+    <title>وزارة الداخلية - بوابة الخدمات الإلكترونية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --dark-green: #0a1a1a;
+            --gold: #c5a059;
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --border: rgba(197, 160, 89, 0.25);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        html, body { height: 100%; }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--dark-green);
+            color: #fff;
+            min-width: 1280px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background: linear-gradient(to left, rgba(10, 26, 26, 0.2) 20%, rgba(10, 26, 26, 0.98) 85%),
+                        url('background.PNG'); 
+            background-size: cover; background-position: center;
+        }
+
+        .content-grow { flex: 1 0 auto; }
+
+        .live-bar {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.95rem;
+            backdrop-filter: blur(10px);
+        }
+
+        header { display: flex; justify-content: space-between; align-items: center; padding: 30px 5%; }
+
+        .logo-area { display: flex; align-items: center; gap: 20px; text-align: left; }
+        .logo-area img { height: 100px; }
+        .logo-area h1 { font-size: 1.8rem; font-weight: 900; line-height: 1; }
+        .logo-area span { color: var(--gold); letter-spacing: 2px; font-size: 0.9rem; }
+
+        .btn-auth {
+            background: var(--gold); color: #000; padding: 12px 35px;
+            border-radius: 5px; border: none; font-weight: 800; cursor: pointer;
+        }
+
+        .main-hero { padding: 40px 5% 20px; text-align: left; max-width: 800px; }
+        .main-hero h2 { font-size: 3.5rem; font-weight: 900; margin-bottom: 20px; }
+        .main-hero p { color: #bbb; font-size: 1.2rem; line-height: 1.8; }
+
+        /* الكروت الستة */
+        .services-wrapper { 
+            padding: 40px 5%; 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 25px; 
+        }
+        
+        .s-card {
+            background: var(--card-bg); border: 1px solid var(--border);
+            padding: 30px; border-radius: 4px; text-decoration: none; color: #fff;
+            transition: 0.3s;
+        }
+        .s-card:hover { background: rgba(197, 160, 89, 0.1); border-color: var(--gold); transform: translateY(-5px); }
+        .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .card-top h3 { font-size: 1.5rem; font-weight: 700; }
+        .card-top i { font-size: 2rem; color: var(--gold); }
+        .card-mid b { display: block; font-size: 1.2rem; margin-bottom: 5px; }
+        .card-mid p { font-size: 0.95rem; color: #888; }
+        .gold-indicator { width: 140px; height: 10px; background: var(--gold); margin-top: 25px; opacity: 0.6; }
+
+        .bottom-grid { padding: 20px 5% 40px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 30px; }
+        .info-panel { background: rgba(255,255,255,0.03); padding: 30px; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; }
+
+        footer {
+            flex-shrink: 0;
+            background: #000;
+            border-top: 1px solid var(--gold);
+            padding: 40px 5%;
+        }
+        .foot-top { display: flex; justify-content: space-between; align-items: center; }
+        .foot-links a { color: #555; text-decoration: none; margin-left: 30px; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="page-bg"></div>
+
+<div class="live-bar">
+    <div style="display: flex; gap: 20px;">
+        <div id="hijriPart"></div>
+        <div id="gregorianPart" style="color: var(--gold);"></div>
+    </div>
+    <div style="color: #666;">وزارة الداخلية - الجمهورية العربية السورية</div>
+</div>
+
+<div class="content-grow">
+    <header>
+        <button class="btn-auth">تسجيل الدخول</button>
+        <div class="logo-area">
+            <div class="text">
+                <h1>وزارة الداخلية</h1>
+                <span>MINISTRY OF INTERIOR</span>
+            </div>
+            <img src="logo.png" alt="Logo">
+        </div>
+    </header>
+
+    <div class="main-hero">
+        <h2>بوابة الخدمات الإلكترونية الموحدة</h2>
+        <p>العمل الحالي على أتمتة كافة الخدمات لضمان أسرع خدمة للمواطن السوري بخصوص معاملات التحقق والمعالجة الفورية.</p>
+    </div>
+
+    <div class="services-wrapper">
+        <a href="civil.html" class="s-card">
+            <div class="card-top"><h3>الشؤون المدنية</h3><i class="far fa-id-card"></i></div>
+            <div class="card-mid"><b>القيد العائلي</b><p>إدارة منظومة القيد المدني السوري</p></div>
+            <div class="gold-indicator"></div>
+        </a>
+        
+        <a href="passport.html" class="s-card">
+            <div class="card-top"><h3>الهجرة والجوازات</h3><i class="fas fa-passport"></i></div>
+            <div class="card-mid"><b>حجز دور</b><p>حجز مواعيد الجوازات في كافة الفروع</p></div>
+            <div class="gold-indicator"></div>
+        </a>
+
+        <a href="criminal.html" class="s-card">
+            <div class="card-top"><h3>السجل العدلي</h3><i class="fas fa-fingerprint"></i></div>
+            <div class="card-mid"><b>غير محكوم</b><p>استخراج وثيقة السجل العدلي الفوري</p></div>
+            <div class="gold-indicator"></div>
+        </a>
+
+        <a href="tracking.html" class="s-card">
+            <div class="card-top"><h3>تتبع المعاملة</h3><i class="fas fa-search-location"></i></div>
+            <div class="card-mid"><b>حالة الطلب</b><p>الاستعلام برقم المعاملة الموحد</p></div>
+            <div class="gold-indicator"></div>
+        </a>
+
+        <a href="complaints.html" class="s-card">
+            <div class="card-top"><h3>بوابة الشكاوى</h3><i class="fas fa-shield-alt"></i></div>
+            <div class="card-mid"><b>تقديم بلاغ</b><p>متابعة حالة الشكاوى والبلاغات القانونية</p></div>
+            <div class="gold-indicator"></div>
+        </a>
+
+        <a href="traffic.html" class="s-card">
+            <div class="card-top"><h3>خدمات المرور</h3><i class="fas fa-car"></i></div>
+            <div class="card-mid"><b>المخالفات</b><p>عرض مخالفات المركبات وتجديد الرخص</p></div>
+            <div class="gold-indicator"></div>
+        </a>
+    </div>
+
+    <div class="bottom-grid">
+        <div class="info-panel">
+            <h4 style="color: var(--gold); margin-bottom: 10px;"><i class="fas fa-newspaper"></i> آخر الأخبار الحكومية</h4>
+            <p style="color: #888; font-size: 0.9rem;">- تفعيل خدمات الدفع الإلكتروني لكافة المعاملات الورقية.</p>
+            <p style="color: #888; font-size: 0.9rem;">- تحديث أنظمة السجل المدني لسرعة معالجة البيانات.</p>
+        </div>
+        <div class="info-panel">
+            <h4 style="color: var(--gold); margin-bottom: 10px;"><i class="fas fa-lock"></i> الأمن والابتكار</h4>
+            <p style="color: #888; font-size: 0.9rem;">نعمل على ضمان أمان بياناتكم باستخدام تقنيات تشفير متطورة.</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="foot-top">
+        <div class="foot-links">
+            <a href="#">عن المنصة</a>
+            <a href="#">سياسة الخصوصية</a>
+            <a href="#">خريطة الموقع</a>
+        </div>
+        <div style="text-align: right;">
+            <p style="font-weight: 900; color: var(--gold);">وزارة الداخلية - سوريا</p>
+            <p style="font-size: 0.8rem; color: #444;">© 2026 جميع الحقوق محفوظة</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    function updateClock() {
+        const now = new Date();
+        const hOptions = { day: 'numeric', month: 'long', year: 'numeric' };
+        const hijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-uma', hOptions).format(now);
+        const gOptions = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+        document.getElementById('hijriPart').innerText = "هجري: " + hijri;
+        document.getElementById('gregorianPart').innerText = "ميلادي: " + now.toLocaleDateString('ar-SA', gOptions);
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+</script>
+</body>
+</html>
